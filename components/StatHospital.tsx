@@ -5,7 +5,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BarChart3, CalendarPlus, Users } from "lucide-react";
 import { dashboard, hospitalFeatures } from "@/lib/data";
 import { RollingNumber } from "./RollingNumber";
-import { Container, Illustrative, SectionLabel } from "./ui";
+import { Container, Glow, Illustrative, SectionLabel } from "./ui";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 
 const icons = [CalendarPlus, Users, BarChart3];
@@ -136,16 +136,18 @@ function Dashboard() {
 
 export function StatHospital() {
   return (
-    <section id="stathospital" aria-labelledby="sh-title" className="scroll-mt-20 px-3 md:px-6">
+    <section id="stathospital" data-anim="on" aria-labelledby="sh-title" className="scroll-mt-20 px-3 md:px-6">
       <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[32px] bg-navy text-white md:rounded-[48px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(700px 500px at 85% 0%, rgb(11 111 224 / 0.55), transparent 70%), radial-gradient(600px 500px at 0% 100%, rgb(124 192 255 / 0.22), transparent 70%), linear-gradient(180deg, #123E73 0%, #0C2C55 100%)",
+              "linear-gradient(180deg, #123E73 0%, #0C2C55 100%)",
           }}
         />
+        <Glow color="rgb(11 111 224 / 0.6)" className="-right-[10%] -top-[25%] h-[720px] w-[900px]" variant="a" />
+        <Glow color="rgb(124 192 255 / 0.22)" className="-bottom-[30%] -left-[10%] h-[620px] w-[760px]" variant="b" />
         <Container className="section-y relative">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">

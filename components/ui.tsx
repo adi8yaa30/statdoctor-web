@@ -1,5 +1,8 @@
 import clsx from "clsx";
+import Image from "next/image";
 import type { ReactNode } from "react";
+import logo from "@/assets/statdoctor-logo.png";
+import logoWhite from "@/assets/statdoctor-logo-white.png";
 
 export function SectionLabel({
   children,
@@ -29,36 +32,33 @@ export function SectionLabel({
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, className }: { light?: boolean; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2">
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <defs>
-          <linearGradient id={light ? "lg-l" : "lg-d"} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={light ? "#ffffff" : "#4a9ff5"} />
-            <stop offset="1" stopColor={light ? "#dcebff" : "#0b6fe0"} />
-          </linearGradient>
-        </defs>
-        <rect width="28" height="28" rx="8" fill={`url(#${light ? "lg-l" : "lg-d"})`} />
-        <path
-          d="M5.5 15h4l2-5 3.5 9 2.2-5.5h5.3"
-          fill="none"
-          stroke={light ? "#0b6fe0" : "#fff"}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span
-        className={clsx(
-          "font-display text-[19px] tracking-[-0.02em]",
-          light ? "text-white" : "text-ink",
-        )}
-      >
-        <span className="font-medium">Stat</span>
-        <span className="font-bold">Doctor</span>
-      </span>
-    </span>
+    <Image
+      src={light ? logoWhite : logo}
+      alt="StatDoctor"
+      priority={!light}
+      className={clsx("h-8 w-auto md:h-9", className)}
+    />
+  );
+}
+
+/** Slow-drifting radial glow. Only its transform animates (see .drift-*). */
+export function Glow({
+  className,
+  color,
+  variant = "a",
+}: {
+  className?: string;
+  color: string;
+  variant?: "a" | "b" | "c";
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={clsx("glow-blob", `drift-${variant}`, className)}
+      style={{ background: `radial-gradient(closest-side, ${color}, transparent)` }}
+    />
   );
 }
 

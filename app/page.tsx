@@ -1,6 +1,5 @@
 import { ModeProvider } from "@/components/ModeProvider";
 import { Nav } from "@/components/Nav";
-import { StickyHero } from "@/components/StickyHero";
 import { Hero } from "@/components/Hero";
 import { StatsStrip } from "@/components/StatsStrip";
 import { ZeroBand } from "@/components/ZeroBand";
@@ -12,6 +11,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { SplitCTA } from "@/components/SplitCTA";
 import { Footer } from "@/components/Footer";
+import { AnimationGate } from "@/components/AnimationGate";
 
 export default function Home() {
   return (
@@ -25,22 +25,19 @@ export default function Home() {
       <Nav />
       <main id="main" className="overflow-x-clip">
         <div id="top" />
-        <StickyHero>
-          <Hero />
-        </StickyHero>
-        <div className="sheet relative z-10 rounded-t-[32px] md:rounded-t-[48px]">
-          <StatsStrip />
-          <ZeroBand />
-          <FeatureCards />
-          <StatHospital />
-          <Comparison />
-          <PhotoStrip />
-          <Testimonials />
-          <FAQ />
-          <SplitCTA />
-          <Footer />
-        </div>
+        <Hero />
+        <StatsStrip />
+        <ZeroBand />
+        <FeatureCards />
+        <StatHospital />
+        <Comparison />
+        <PhotoStrip />
+        <Testimonials />
+        <FAQ />
+        <SplitCTA />
+        <Footer />
       </main>
+      <AnimationGate />
     </ModeProvider>
   );
 }

@@ -159,7 +159,7 @@ const panels: Record<Step["key"], (p: { mode: Mode }) => React.JSX.Element> = {
 export function FeatureCards() {
   const { mode } = useMode();
   return (
-    <section id="how-it-works" aria-labelledby="hiw-title" className="section-y scroll-mt-20 pt-0 md:pt-0">
+    <section id="how-it-works" data-anim="on" aria-labelledby="hiw-title" className="section-y scroll-mt-20 pt-0 md:pt-0">
       <Container>
         <Reveal className="mx-auto flex max-w-[640px] flex-col items-center text-center">
           <SectionLabel>How it works</SectionLabel>
@@ -179,7 +179,7 @@ export function FeatureCards() {
             const Panel = panels[s.key];
             return (
               <StaggerItem as="li" key={s.key} className="card flex flex-col p-2.5" style={glowAt(i)}>
-                <div className="ui-panel grid aspect-[4/3.1] place-items-center">
+                <div className="ui-panel sheen grid aspect-[4/3.1] place-items-center" style={{ ["--sheen-delay" as string]: `${i * 1.2}s` }}>
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div key={mode} {...swap} className="relative z-10 flex w-full justify-center">
                       <Panel mode={mode} />

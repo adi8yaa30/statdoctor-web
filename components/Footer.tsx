@@ -1,16 +1,19 @@
 import { Mail } from "lucide-react";
 import { footerLinks, site } from "@/lib/data";
-import { Container, Logo } from "./ui";
+import { Container, Glow, Logo } from "./ui";
 
 export function Footer() {
   return (
     <footer
+      data-anim="on"
       className="relative overflow-hidden rounded-t-[32px] text-white md:rounded-t-[48px]"
       style={{
         background:
-          "radial-gradient(800px 400px at 20% 0%, rgb(124 192 255 / 0.35), transparent 70%), linear-gradient(180deg, #0B6FE0 0%, #0A63CB 60%, #0957B3 100%)",
+          "linear-gradient(180deg, #0B6FE0 0%, #0A63CB 60%, #0957B3 100%)",
       }}
     >
+      <Glow color="rgb(124 192 255 / 0.45)" className="-top-[30%] left-[0%] h-[600px] w-[900px]" variant="a" />
+      <Glow color="rgb(9 87 179 / 0.7)" className="-bottom-[20%] -right-[10%] h-[600px] w-[800px]" variant="b" />
       {/* Giant faded wordmark */}
       <p
         aria-hidden="true"
@@ -27,7 +30,7 @@ export function Footer() {
       <Container className="relative pb-[17vw] pt-16 md:pb-[13vw] md:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo light />
+            <Logo light className="h-8 md:h-9" />
             <p className="mt-5 max-w-[34ch] font-display text-[22px] font-medium leading-[1.25] tracking-[-0.015em]">
               {site.tagline}
             </p>

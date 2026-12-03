@@ -31,11 +31,11 @@ export function Nav() {
       <div
         className={clsx(
           "mx-auto flex h-16 max-w-[1320px] items-center justify-between rounded-full pl-5 pr-2 transition-all duration-300",
-          scrolled || open ? "glass" : "border border-transparent",
+          scrolled || open ? "glass-nav" : "border border-transparent",
         )}
       >
-        <a href="#top" aria-label="StatDoctor home" className="rounded-full">
-          <Logo />
+        <a href="#top" aria-label="StatDoctor home" className="rounded-lg">
+          <Logo className="h-7 md:h-8" />
         </a>
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -80,7 +80,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="glass mx-auto mt-2 max-w-[1320px] rounded-[28px] p-3 lg:hidden"
+            className="glass-nav mx-auto mt-2 max-w-[1320px] rounded-[28px] p-3 lg:hidden"
           >
             <ul className="flex flex-col">
               {nav.map((n) => (

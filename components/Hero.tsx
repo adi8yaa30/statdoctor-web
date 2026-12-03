@@ -1,14 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, TrendingUp } from "lucide-react";
+import { ArrowUpRight, TrendingUp } from "lucide-react";
 import { AVG_RATE, OPEN_SHIFTS, hero, type Mode } from "@/lib/data";
 import { useMode } from "./ModeProvider";
 import { ModeToggle } from "./ModeToggle";
 import { BlurWords, EASE } from "./motion";
 import { LiveBoard } from "./LiveBoard";
-import { FloatingCard } from "./FloatingCard";
-import { Container, SectionLabel } from "./ui";
+import { Container, Glow, SectionLabel } from "./ui";
 
 function HeroCopy({ mode, sizer = false }: { mode: Mode; sizer?: boolean }) {
   const c = hero[mode];
@@ -79,7 +78,14 @@ export function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section aria-label="Introduction" className="relative pb-20 pt-[112px] md:pb-28 md:pt-[148px]">
+    <section data-anim="on" aria-label="Introduction" className="relative pb-16 pt-[112px] md:pb-20 md:pt-[148px]">
+      {/* Animated gradient wash behind the hero */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-24 bottom-0 overflow-hidden">
+        <Glow color="rgb(124 192 255 / 0.55)" className="left-1/2 top-[-10%] h-[620px] w-[1000px] -translate-x-1/2" variant="a" />
+        <Glow color="rgb(168 224 255 / 0.5)" className="-left-[10%] top-[30%] h-[520px] w-[700px]" variant="b" />
+        <Glow color="rgb(11 111 224 / 0.16)" className="-right-[8%] top-[18%] h-[560px] w-[640px]" variant="a" />
+        <Glow color="rgb(207 230 255 / 0.9)" className="bottom-0 left-[20%] h-[420px] w-[900px]" variant="b" />
+      </div>
       <Container className="relative text-center">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -127,44 +133,32 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
         >
-          <FloatingCard className="-left-3 -top-9 sm:-left-8 sm:-top-12 xl:-left-16" rotate={-6} depth={1.1}>
-            <div className="flex items-center gap-3 px-3.5 py-3 sm:px-4">
-              <span className="grid size-8 place-items-center rounded-full bg-brand text-white shadow-[0_6px_16px_rgb(11_111_224/0.35)]">
-                <Check className="size-4" strokeWidth={2} aria-hidden="true" />
-              </span>
-              <div className="leading-tight">
-                <p className="text-[14px] font-semibold text-ink">Shift confirmed</p>
-                <p className="text-[12px] text-ink-500">[Hospital name] · Sat 19:00</p>
-              </div>
-            </div>
-          </FloatingCard>
-
-          <FloatingCard
-            className="-bottom-10 -right-2 sm:-right-8 xl:-right-14"
-            rotate={5}
-            depth={0.7}
-            delay={0.4}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 -right-2 z-20 sm:-right-8 xl:-right-14"
           >
-            <div className="px-4 py-3.5 sm:px-5">
-              <p className="flex items-center gap-1.5 text-[12px] font-medium text-ink-500">
-                <TrendingUp className="size-3.5 text-brand" strokeWidth={1.5} aria-hidden="true" />
-                Average posted rate
-              </p>
-              <p className="mt-1 font-display text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink">
-                <span className="num">${AVG_RATE}</span>
-                <span className="text-[15px] font-medium text-ink-500">/hr avg</span>
-              </p>
-              <div className="mt-2.5 flex h-6 items-end gap-[2px]" aria-hidden="true">
-                {[40, 55, 48, 62, 58, 72, 66, 80, 76, 92].map((h, i) => (
-                  <span
-                    key={i}
-                    className="w-[7px] rounded-t-[3px] bg-gradient-to-t from-brand/50 to-brand"
-                    style={{ height: `${h}%` }}
-                  />
-                ))}
+            <div className="float-loop">
+              <div className="glass rotate-[5deg] rounded-2xl px-4 py-3.5 sm:px-5">
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-ink-500">
+                  <TrendingUp className="size-3.5 text-brand" strokeWidth={1.5} aria-hidden="true" />
+                  Average posted rate
+                </p>
+                <p className="mt-1 font-display text-[28px] font-semibold leading-none tracking-[-0.02em] text-ink">
+                  <span className="num">${AVG_RATE}</span>
+                  <span className="text-[15px] font-medium text-ink-500">/hr avg</span>
+                </p>
+                <div className="mt-2.5 flex h-6 items-end gap-[2px]">
+                  {[40, 55, 48, 62, 58, 72, 66, 80, 76, 92].map((h, i) => (
+                    <span
+                      key={i}
+                      className="w-[7px] rounded-t-[3px] bg-gradient-to-t from-brand/50 to-brand"
+                      style={{ height: `${h}%` }}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
-          </FloatingCard>
+          </div>
 
           <LiveBoard />
         </motion.div>
