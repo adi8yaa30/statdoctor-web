@@ -5,6 +5,9 @@
  * or is a [bracketed placeholder] for the team to replace with real content.
  */
 
+import type { StaticImageData } from "next/image";
+import founderPhoto from "@/assets/photos/founder.webp";
+
 export type Mode = "doctor" | "hospital";
 
 export const site = {
@@ -256,8 +259,26 @@ export const comparison: { feature: string; agency: boolean; us: boolean }[] = [
   { feature: "Post, fill and track shifts in one place", agency: false, us: true },
 ];
 
-export const photos = [
-  { label: "[Photo: founder]", alt: "Placeholder for a photo of the StatDoctor founder" },
+/**
+ * Photo strip. Add `src` (a static import from /assets/photos) to replace a
+ * placeholder; `caption` is shown on the photo.
+ */
+export type Photo = {
+  label: string;
+  alt: string;
+  caption?: string;
+  src?: StaticImageData;
+  position?: string;
+};
+
+export const photos: Photo[] = [
+  {
+    label: "[Photo: founder]",
+    alt: "StatDoctor's founder speaking on stage",
+    caption: "Founder, StatDoctor",
+    src: founderPhoto,
+    position: "50% 20%",
+  },
   { label: "[Photo: locum on shift]", alt: "Placeholder for a photo of a locum doctor on shift" },
   { label: "[Photo: rural hospital]", alt: "Placeholder for a photo of a rural Australian hospital" },
   { label: "[Photo: app in hand]", alt: "Placeholder for a photo of the StatDoctor app in hand" },
