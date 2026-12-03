@@ -7,6 +7,9 @@
 
 import type { StaticImageData } from "next/image";
 import founderPhoto from "@/assets/photos/founder.webp";
+import locumPhoto from "@/assets/photos/locum.webp";
+import ruralPhoto from "@/assets/photos/rural.webp";
+import appPhoto from "@/assets/photos/app-in-hand.webp";
 
 export type Mode = "doctor" | "hospital";
 
@@ -279,9 +282,27 @@ export const photos: Photo[] = [
     src: founderPhoto,
     position: "50% 20%",
   },
-  { label: "[Photo: locum on shift]", alt: "Placeholder for a photo of a locum doctor on shift" },
-  { label: "[Photo: rural hospital]", alt: "Placeholder for a photo of a rural Australian hospital" },
-  { label: "[Photo: app in hand]", alt: "Placeholder for a photo of the StatDoctor app in hand" },
+  {
+    label: "[Photo: locum on shift]",
+    alt: "Doctor in scrubs and a surgical cap adjusting a patient monitor",
+    caption: "On shift",
+    src: locumPhoto,
+    position: "50% 30%",
+  },
+  {
+    label: "[Photo: rural Australia]",
+    alt: "Red dirt road running through Australian bushland under a clear sky",
+    caption: "Rural Australia",
+    src: ruralPhoto,
+    position: "50% 60%",
+  },
+  {
+    label: "[Photo: app in hand]",
+    alt: "Hand holding a phone showing the StatDoctor shift list",
+    caption: "The StatDoctor app",
+    src: appPhoto,
+    position: "50% 45%",
+  },
 ];
 
 export const testimonials = Array.from({ length: 5 }, (_, i) => ({
